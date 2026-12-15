@@ -17,7 +17,7 @@ function App() {
     setError("");
     setLoader(true);
     if(userName==""){
-      setError("Please enter a GitHub username");
+      setError("Please enter a GitHub username.");
       setLoader(false);
       return false;
     }
@@ -37,15 +37,16 @@ function App() {
    <div className='bg-gray-400 flex flex-col place-items-center justify-center w-full h-[100vh]'>
     <div className='bg-white p-4 rounded place-items-center'>
         <h1 className='text-2xl font-bold m-2'>GitHub User Finder</h1>
-        <p className='text-gray-500 m-2'>Serach a GitHub username to see profile details </p>
-        <form className='flex flex-row gap-3 m-3' onSubmit={(e)=>handleSubmit(e)}>
+        <p className='text-gray-500 m-2'>Search a GitHub username to see profile details</p>
+        <div className='flex flex-row gap-3 m-3'>
           <input type="text" name="username" id="username"
           placeholder='octocat'
           className='bg-black text-white rounded p-3 w-full'
           value={userName}
           onChange={(e)=>setUserName(e.target.value)}/>
-          <button className='bg-blue-600 p-3 rounded cursor-pointer' disabled={loader}>{loader?"loading...":"Serach"}</button>
-        </form>
+          <button className='bg-blue-600 p-3 rounded cursor-pointer' 
+          disabled={loader}  onClick={(e)=>handleSubmit(e)}>{loader?"loading...":"Serach"}</button>
+        </div>
         {error && <div className='bg-red-200 p-3 text-red-600 rounded'>{error}</div>}
          {Object.keys(userDetails).length === 0 ? (
   <div className="text-gray-500 m-2">
